@@ -12,6 +12,7 @@ dist
 .env
 dist-ssr
 *.local
+token.txt
 
 # Editor directories and files
 .vscode/*
@@ -23,3 +24,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# local customer memory + eve runtime
+memory/customers.json
+memory/*.corrupt-*
+.eve

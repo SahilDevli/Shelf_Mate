@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-25T04:59:29.814Z",
+  "fetchedAt": "2026-11-27T05:41:58.493Z",
   "kind": "eve-model-catalog-cache",
   "models": [
     {
@@ -2553,19 +2553,6 @@
           ]
         },
         {
-          "provider": "boundless",
-          "providerModelId": "deepseek/deepseek-v4-flash-0731",
-          "contextWindowTokens": 1048576,
-          "maxOutputTokens": 1048576,
-          "tags": [
-            "implicit-caching",
-            "reasoning",
-            "tool-use",
-            "structured-output",
-            "open-weights"
-          ]
-        },
-        {
           "provider": "deepinfra",
           "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "contextWindowTokens": 1048576,
@@ -2935,20 +2922,6 @@
           "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
           "contextWindowTokens": 1048576,
           "maxOutputTokens": 32768,
-          "tags": [
-            "reasoning",
-            "tool-use",
-            "implicit-caching",
-            "vision",
-            "structured-output",
-            "open-weights"
-          ]
-        },
-        {
-          "provider": "boundless",
-          "providerModelId": "deepseek/deepseek-v4.1-flash",
-          "contextWindowTokens": 1000000,
-          "maxOutputTokens": 384000,
           "tags": [
             "reasoning",
             "tool-use",
@@ -6468,20 +6441,6 @@
           ]
         },
         {
-          "provider": "boundless",
-          "providerModelId": "moonshotai/kimi-k3",
-          "contextWindowTokens": 1000000,
-          "maxOutputTokens": 1000000,
-          "tags": [
-            "implicit-caching",
-            "reasoning",
-            "tool-use",
-            "vision",
-            "structured-output",
-            "open-weights"
-          ]
-        },
-        {
           "provider": "deepinfra",
           "providerModelId": "moonshotai/Kimi-K3",
           "contextWindowTokens": 1048576,
@@ -7028,6 +6987,20 @@
           "tags": [
             "vision",
             "open-weights"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nace-ai/drex-max-v1.2",
+      "providers": [
+        {
+          "provider": "nace-ai",
+          "providerModelId": "drex-max-v1.2",
+          "contextWindowTokens": 262144,
+          "maxOutputTokens": 0,
+          "tags": [
+            "vision"
           ]
         }
       ]
@@ -9635,7 +9608,7 @@
           "provider": "particle",
           "providerModelId": "particle-ai/particle-1",
           "contextWindowTokens": 1048576,
-          "maxOutputTokens": 131072,
+          "maxOutputTokens": 1048576,
           "tags": [
             "implicit-caching",
             "reasoning",
@@ -9860,6 +9833,20 @@
         {
           "provider": "recraft",
           "providerModelId": "recraftv4_1_flash",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0,
+          "tags": [
+            "image-generation"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "recraft/recraft-v4.1-flash-v2",
+      "providers": [
+        {
+          "provider": "recraft",
+          "providerModelId": "recraftv4_1_flash_v2",
           "contextWindowTokens": 0,
           "maxOutputTokens": 0,
           "tags": [
@@ -10097,7 +10084,11 @@
           "provider": "scaledown",
           "providerModelId": "classify-1",
           "contextWindowTokens": 0,
-          "maxOutputTokens": 0
+          "maxOutputTokens": 0,
+          "tags": [
+            "file-input",
+            "vision"
+          ]
         }
       ]
     },
@@ -10289,6 +10280,20 @@
       "slug": "tencent/hy4-flash",
       "providers": [
         {
+          "provider": "fireworks",
+          "providerModelId": "accounts/fireworks/models/hy4-flash",
+          "contextWindowTokens": 262144,
+          "maxOutputTokens": 64000,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision",
+            "open-weights"
+          ]
+        },
+        {
           "provider": "tencent",
           "providerModelId": "hy4-flash",
           "contextWindowTokens": 1024000,
@@ -10376,6 +10381,20 @@
           "providerModelId": "thinkingmachines/Inkling-2-Mini",
           "contextWindowTokens": 1048576,
           "maxOutputTokens": 1000000,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision",
+            "open-weights"
+          ]
+        },
+        {
+          "provider": "fireworks",
+          "providerModelId": "accounts/fireworks/models/inkling-2-mini",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
           "tags": [
             "implicit-caching",
             "reasoning",
@@ -10532,8 +10551,8 @@
       "slug": "typesafe-ai/jev",
       "providers": [
         {
-          "provider": "digitalocean",
-          "providerModelId": "typesafe-jev-1.13.0",
+          "provider": "typesafe-ai",
+          "providerModelId": "jev-latest",
           "contextWindowTokens": 32000,
           "maxOutputTokens": 0
         }
@@ -10543,13 +10562,10 @@
       "slug": "typesafe-ai/jev-1.13.0",
       "providers": [
         {
-          "provider": "typesafe-ai",
-          "providerModelId": "jev-1.13.0",
+          "provider": "digitalocean",
+          "providerModelId": "typesafe-jev-1.13.0",
           "contextWindowTokens": 32000,
-          "maxOutputTokens": 0,
-          "tags": [
-            "vision"
-          ]
+          "maxOutputTokens": 0
         }
       ]
     },
@@ -11564,22 +11580,6 @@
       "slug": "xiaomi/mimo-v2.6-pro",
       "providers": [
         {
-          "provider": "boundless",
-          "providerModelId": "xiaomi/mimo-v2.6-pro",
-          "contextWindowTokens": 1048576,
-          "maxOutputTokens": 1048576,
-          "tags": [
-            "audio-input",
-            "implicit-caching",
-            "reasoning",
-            "structured-output",
-            "tool-use",
-            "video-input",
-            "vision",
-            "open-weights"
-          ]
-        },
-        {
           "provider": "deepinfra",
           "providerModelId": "XiaomiMiMo/MiMo-V2.6-Pro",
           "contextWindowTokens": 1048576,
@@ -12229,18 +12229,6 @@
           ]
         },
         {
-          "provider": "boundless",
-          "providerModelId": "z-ai/glm-5.3",
-          "contextWindowTokens": 1048576,
-          "maxOutputTokens": 1048576,
-          "tags": [
-            "implicit-caching",
-            "reasoning",
-            "tool-use",
-            "open-weights"
-          ]
-        },
-        {
           "provider": "crusoe",
           "providerModelId": "zai-org/GLM-5.3",
           "contextWindowTokens": 1048576,
@@ -12771,8 +12759,8 @@
         {
           "provider": "particle",
           "providerModelId": "z-ai/glm-5.3-flash",
-          "contextWindowTokens": 1000000,
-          "maxOutputTokens": 131000,
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
           "tags": [
             "reasoning",
             "tool-use",

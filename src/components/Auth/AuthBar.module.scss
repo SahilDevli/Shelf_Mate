@@ -1,0 +1,28 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 15px;
+  font-size: 14px;
+  color: #e5e7eb;
+  background: #0000009a;
+
+  button {
+    padding: 4px 10px;
+    margin-left: 20px;
+    border: none;
+    border-radius: 6px;
+    background: #1f293700;
+    color: inherit;
+    cursor: pointer;
+    box-shadow: 0px 0px 3px 0.5px rgb(212, 212, 212);
+    transition: all 0.2s ease-in-out;
+  }:hover {
+     box-shadow: 0px 0px 3px 0.8px rgb(212, 212, 212);
+  }
+}
+
+.err {
+  color: #d93333;
+}

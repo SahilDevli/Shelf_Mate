@@ -6,6 +6,10 @@ import ChatBot, {
   type ChatStatus,
 } from './components/Chatbot/Chatbot';
 import MessageContent from './components/Chatbot/MessageContent';
+import AuthBar from './components/Auth/AuthBar';
+import CartButton from './components/Cart/CartButton';
+import { useAgentCartSync } from './services/cart';
+import { agentHeaders } from './services/memory/agentHeaders';
 
 const textOf = (m: EveMessage) =>
   m.parts
@@ -14,8 +18,9 @@ const textOf = (m: EveMessage) =>
     .trim();
 
 function App() {
-  const agent = useEveAgent();
+  const agent = useEveAgent({ headers: agentHeaders });
   const resuming = agent.status === 'resuming';
+  useAgentCartSync(agent.messages);
 
   const messages = useMemo<ChatMessage[]>(
     () =>
@@ -59,6 +64,10 @@ function App() {
   };
 
   return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <AuthBar />
+      <CartButton />
+      <div style={{ flex: 1, minHeight: 0 }}>
     <ChatBot
       title="ShelfMate"
       subtitle="UrbanThread · GlowLab"
@@ -75,6 +84,8 @@ function App() {
       onStop={() => void agent.cancel()}
       onRetry={retry}
     />
+      </div>
+    </div>
   );
 }
 
