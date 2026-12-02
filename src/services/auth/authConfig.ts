@@ -11,7 +11,7 @@ export const STORE_AUTH: Record<StoreKey, StoreAuthConfig> = {
   glowlab: {
     key: 'glowlab',
     label: 'GlowLab',
-    domain: 'shelf-mate.myshopify.com',
+    domain: 'xuvqxc-uh.myshopify.com',
     clientId: import.meta.env.VITE_GLOWLAB_CA_CLIENT_ID,
   },
 };

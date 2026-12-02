@@ -36,3 +36,9 @@ export const cancelCartApproval = {
   prompt: ({ input }: { input: { store: string; cartId: string } }) =>
     `Cancel the ${input.store} cart ${input.cartId.split("?")[0]}?`,
 };
+
+export const placeOrderApproval = {
+  request: always(),
+  prompt: ({ input }: { input: { store: string } }) =>
+    `Open your ${input.store} cart so you can review it and continue to Shopify checkout?`,
+};

@@ -7,7 +7,7 @@ const ORIGIN = process.env.TEST_ORIGIN ?? "http://localhost:5173";
 
 const STORES = {
   UrbanThread: "urbanthreads-9991.myshopify.com",
-  GlowLab: "shelf-mate.myshopify.com",
+  GlowLab: "xuvqxc-uh.myshopify.com",
 };
 
 const FIELDS = `fragment F on Cart { id totalQuantity checkoutUrl

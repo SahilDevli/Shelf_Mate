@@ -20,7 +20,7 @@ export const STORES: Readonly<Record<StoreKey, StoreConfig>> = Object.freeze({
   glowlab: Object.freeze({
     key: "glowlab",
     name: "GlowLab",
-    domain: "shelf-mate.myshopify.com",
+    domain: "xuvqxc-uh.myshopify.com",
   }),
 });
 

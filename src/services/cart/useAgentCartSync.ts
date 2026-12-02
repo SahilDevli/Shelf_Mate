@@ -4,6 +4,7 @@ import {
   applyAgentCartChange,
   hydrateCarts,
   loadProcessedCalls,
+  openCart,
   saveProcessedCalls,
   type AgentCartChange,
 } from './cartStore';
@@ -71,13 +72,19 @@ export function useAgentCartSync(messages: readonly EveMessage[]) {
       if (m.role !== 'assistant') continue;
       for (const part of m.parts) {
         if (part.type !== 'tool') continue;
-        if (part.name !== 'createCart' && part.name !== 'updateCart') continue;
+        if (part.name !== 'createCart' && part.name !== 'updateCart' && part.name !== 'placeOrder') continue;
         if (part.state !== 'completed' || seen.has(part.callId)) continue;
         if (part.interaction && part.interaction.outcome !== 'accepted') continue;
 
-        const change = toChange(part.name, part.input);
         seen.add(part.callId);
         changed = true;
+        if (part.name === 'placeOrder') {
+          // Tool completion means the shopper approved the handoff. Open the
+          // cart drawer; Shopify checkout is still a separate shopper action.
+          openCart();
+          continue;
+        }
+        const change = toChange(part.name, part.input);
         if (change) void applyAgentCartChange(change);
       }
     }

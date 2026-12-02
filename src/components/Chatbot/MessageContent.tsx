@@ -297,6 +297,7 @@ const ACTIVITY: Record<string, string> = {
   getCart: "Checking your cart",
   updateCart: "Updating your cart",
   cancelCart: "Cancelling your cart",
+  placeOrder: "Opening your cart for checkout",
 };
 
 function ToolResult({
@@ -383,6 +384,15 @@ function ToolResult({
         <>
           {approval}
           <p className={styles.decision}>Cart cancelled.</p>
+        </>
+      );
+    case "placeOrder":
+      return (
+        <>
+          {approval}
+          <p className={styles.decision}>
+            Your cart is open. Review your items, then use the Shopify checkout button to place your order.
+          </p>
         </>
       );
     default:

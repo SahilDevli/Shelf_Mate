@@ -9,7 +9,7 @@
   background: #0000009a;
 
   button {
-    padding: 4px 10px;
+    padding: 5px 15px;
     margin-left: 20px;
     border: none;
     border-radius: 6px;
@@ -18,11 +18,26 @@
     cursor: pointer;
     box-shadow: 0px 0px 3px 0.5px rgb(212, 212, 212);
     transition: all 0.2s ease-in-out;
-  }:hover {
-     box-shadow: 0px 0px 3px 0.8px rgb(212, 212, 212);
+  }
+
+  button:hover {
+    box-shadow: 0px 0px 5px 1px rgb(212, 212, 212);
   }
 }
 
 .err {
   color: #d93333;
+}
+
+.adminLink {
+  margin-left: auto;
+  color: #e5e7eb;
+  font-size: 13px;
+  background: transparent !important;
+  border: 0;
+  box-shadow: none !important;
+  padding: 0 !important;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

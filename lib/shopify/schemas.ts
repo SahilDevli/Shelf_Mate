@@ -127,3 +127,8 @@ export const cancelCartInput = z.object({
   store: storeSchema,
   cartId: cartIdSchema,
 });
+
+/** Request the storefront checkout handoff for one store's existing cart. */
+export const placeOrderInput = z.object({
+  store: storeSchema,
+});

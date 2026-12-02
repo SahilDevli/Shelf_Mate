@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useEveAgent, type EveMessage } from 'eve/react';
 import './App.css';
 import ChatBot, {
@@ -8,8 +8,13 @@ import ChatBot, {
 import MessageContent from './components/Chatbot/MessageContent';
 import AuthBar from './components/Auth/AuthBar';
 import CartButton from './components/Cart/CartButton';
+import AdminDashboard from './components/Admin/AdminDashboard';
 import { useAgentCartSync } from './services/cart';
 import { agentHeaders } from './services/memory/agentHeaders';
+import {
+  AdminSessionProvider,
+  useAdminSession,
+} from './context/AdminSessionContext';
 
 const textOf = (m: EveMessage) =>
   m.parts
@@ -17,7 +22,21 @@ const textOf = (m: EveMessage) =>
     .join('\n\n')
     .trim();
 
-function App() {
+/** Minimal hash-based toggle: '#admin' shows the admin dashboard, anything else shows chat. */
+function useIsAdminRoute() {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+  return hash === '#admin';
+}
+
+function AppContent() {
+  const { isAdmin } = useAdminSession();
+  const showDashboard = useIsAdminRoute() && isAdmin;
+
   const agent = useEveAgent({ headers: agentHeaders });
   const resuming = agent.status === 'resuming';
   useAgentCartSync(agent.messages);
@@ -63,10 +82,21 @@ function App() {
     if (text) void agent.send(text);
   };
 
+  if (showDashboard) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <AuthBar />
+        <div style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
+          <AdminDashboard />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <AuthBar />
-      <CartButton />
+      {!isAdmin && <CartButton />}
       <div style={{ flex: 1, minHeight: 0 }}>
     <ChatBot
       title="ShelfMate"
@@ -86,6 +116,14 @@ function App() {
     />
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AdminSessionProvider>
+      <AppContent />
+    </AdminSessionProvider>
   );
 }
 
