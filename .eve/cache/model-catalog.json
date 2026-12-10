@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T09:21:24.409Z",
+  "fetchedAt": "2026-12-08T09:36:22.567Z",
   "kind": "eve-model-catalog-cache",
   "models": [
     {
@@ -369,19 +369,6 @@
           ]
         },
         {
-          "provider": "modal",
-          "providerModelId": "vercelaigateway--ep-qwen3-8-2-4t-a95b-server.us-west.modal.direct",
-          "contextWindowTokens": 262144,
-          "maxOutputTokens": 131072,
-          "tags": [
-            "reasoning",
-            "tool-use",
-            "implicit-caching",
-            "structured-output",
-            "open-weights"
-          ]
-        },
-        {
           "provider": "novita",
           "providerModelId": "qwen/qwen3.8-max",
           "contextWindowTokens": 262144,
@@ -612,6 +599,27 @@
       ]
     },
     {
+      "slug": "alibaba/qwen4-35b-a3b",
+      "providers": [
+        {
+          "provider": "alibaba",
+          "providerModelId": "qwen4-35b-a3b",
+          "contextWindowTokens": 1000000,
+          "maxOutputTokens": 262144,
+          "tags": [
+            "reasoning",
+            "tool-use",
+            "structured-output",
+            "vision",
+            "video-input",
+            "implicit-caching",
+            "explicit-caching",
+            "open-weights"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "alibaba/qwen4-max",
       "providers": [
         {
@@ -760,6 +768,82 @@
           "maxOutputTokens": 131072,
           "tags": [
             "explicit-caching",
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "open-weights"
+          ]
+        },
+        {
+          "provider": "boundless",
+          "providerModelId": "amazon/ergo",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 131072,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "tool-use",
+            "open-weights"
+          ]
+        },
+        {
+          "provider": "inference-net",
+          "providerModelId": "ergo-1.0",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 131072,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "open-weights"
+          ]
+        },
+        {
+          "provider": "morph",
+          "providerModelId": "morph-ergo",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 131072,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "open-weights"
+          ]
+        },
+        {
+          "provider": "pareto",
+          "providerModelId": "amazon/ergo-1.0",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 131072,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "tool-use",
+            "open-weights"
+          ]
+        },
+        {
+          "provider": "relace",
+          "providerModelId": "amazon/ergo-1.0",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 131072,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "open-weights"
+          ]
+        },
+        {
+          "provider": "wafer",
+          "providerModelId": "Ergo",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 131072,
+          "tags": [
             "implicit-caching",
             "reasoning",
             "structured-output",
@@ -1978,6 +2062,20 @@
       ]
     },
     {
+      "slug": "bfl/flux-3.1-image",
+      "providers": [
+        {
+          "provider": "bfl",
+          "providerModelId": "flux-3.1-image",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0,
+          "tags": [
+            "image-generation"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "bfl/flux-kontext-max",
       "providers": [
         {
@@ -2609,19 +2707,6 @@
           "providerModelId": "deepseek-v4-flash-0731",
           "contextWindowTokens": 1048576,
           "maxOutputTokens": 1048576,
-          "tags": [
-            "reasoning",
-            "tool-use",
-            "implicit-caching",
-            "structured-output",
-            "open-weights"
-          ]
-        },
-        {
-          "provider": "inceptron",
-          "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
-          "contextWindowTokens": 1000000,
-          "maxOutputTokens": 1000000,
           "tags": [
             "reasoning",
             "tool-use",
@@ -3885,11 +3970,44 @@
       ]
     },
     {
+      "slug": "fish-audio/s3-pro",
+      "providers": [
+        {
+          "provider": "fish-audio",
+          "providerModelId": "s3-pro",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0
+        }
+      ]
+    },
+    {
+      "slug": "fish-audio/s3-pro-free",
+      "providers": [
+        {
+          "provider": "fish-audio",
+          "providerModelId": "s3-pro-free",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0
+        }
+      ]
+    },
+    {
       "slug": "fish-audio/transcribe-1",
       "providers": [
         {
           "provider": "fish-audio",
           "providerModelId": "transcribe-1",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0
+        }
+      ]
+    },
+    {
+      "slug": "fish-audio/transcribe-2-pro",
+      "providers": [
+        {
+          "provider": "fish-audio",
+          "providerModelId": "transcribe-2-pro",
           "contextWindowTokens": 0,
           "maxOutputTokens": 0
         }
@@ -4646,6 +4764,12 @@
           "providerModelId": "gemini-embedding-2",
           "contextWindowTokens": 0,
           "maxOutputTokens": 0
+        },
+        {
+          "provider": "vertex",
+          "providerModelId": "gemini-embedding-2",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0
         }
       ]
     },
@@ -5384,7 +5508,8 @@
             "implicit-caching",
             "file-input",
             "vision",
-            "structured-output"
+            "structured-output",
+            "web-search"
           ]
         }
       ]
@@ -5436,7 +5561,8 @@
             "implicit-caching",
             "file-input",
             "vision",
-            "structured-output"
+            "structured-output",
+            "web-search"
           ]
         }
       ]
@@ -5455,7 +5581,8 @@
             "implicit-caching",
             "file-input",
             "vision",
-            "structured-output"
+            "structured-output",
+            "web-search"
           ]
         }
       ]
@@ -5474,7 +5601,8 @@
             "implicit-caching",
             "file-input",
             "vision",
-            "structured-output"
+            "structured-output",
+            "web-search"
           ]
         }
       ]
@@ -5493,7 +5621,8 @@
             "implicit-caching",
             "file-input",
             "vision",
-            "structured-output"
+            "structured-output",
+            "web-search"
           ]
         }
       ]
@@ -5512,7 +5641,8 @@
             "implicit-caching",
             "file-input",
             "vision",
-            "structured-output"
+            "structured-output",
+            "web-search"
           ]
         }
       ]
@@ -5604,7 +5734,8 @@
             "implicit-caching",
             "file-input",
             "vision",
-            "structured-output"
+            "structured-output",
+            "web-search"
           ]
         }
       ]
@@ -5695,6 +5826,17 @@
           "tags": [
             "websocket-transcription"
           ]
+        }
+      ]
+    },
+    {
+      "slug": "microsoft/mai-transcribe-2.5",
+      "providers": [
+        {
+          "provider": "azure",
+          "providerModelId": "mai-transcribe-2.5",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0
         }
       ]
     },
@@ -6022,6 +6164,25 @@
           "providerModelId": "MiniMaxAI/MiniMax-M3.1-Flash",
           "contextWindowTokens": 1048576,
           "maxOutputTokens": 1048576,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision",
+            "open-weights"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "minimax/minimax-m4",
+      "providers": [
+        {
+          "provider": "minimax",
+          "providerModelId": "MiniMax-M4",
+          "contextWindowTokens": 1000000,
+          "maxOutputTokens": 262144,
           "tags": [
             "implicit-caching",
             "reasoning",
@@ -6614,6 +6775,21 @@
           ]
         },
         {
+          "provider": "runware",
+          "providerModelId": "moonshotai:kimi@k3-vercel",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
+          "tags": [
+            "reasoning",
+            "tool-use",
+            "implicit-caching",
+            "file-input",
+            "vision",
+            "structured-output",
+            "open-weights"
+          ]
+        },
+        {
           "provider": "togetherai",
           "providerModelId": "moonshotai/Kimi-K3",
           "contextWindowTokens": 1000000,
@@ -6866,8 +7042,35 @@
           ]
         },
         {
+          "provider": "particle",
+          "providerModelId": "moonshotai/kimi-k3.1-pro",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "tool-use",
+            "vision",
+            "open-weights"
+          ]
+        },
+        {
           "provider": "relace",
           "providerModelId": "moonshotai/kimi-k3.1-pro",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision",
+            "open-weights"
+          ]
+        },
+        {
+          "provider": "runware",
+          "providerModelId": "moonshotai:kimi@k3.1-pro",
           "contextWindowTokens": 1048576,
           "maxOutputTokens": 1048576,
           "tags": [
@@ -9876,7 +10079,7 @@
       ]
     },
     {
-      "slug": "recursive/flint-v1.0",
+      "slug": "recursive/flint-v1.1",
       "providers": [
         {
           "provider": "recursive",
@@ -10124,6 +10327,24 @@
       ]
     },
     {
+      "slug": "stealth/tinsel-alpha",
+      "providers": [
+        {
+          "provider": "stealth",
+          "providerModelId": "stealth/tinsel-alpha",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
+          "tags": [
+            "file-input",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "stepfun/step-3.7-flash",
       "providers": [
         {
@@ -10188,6 +10409,39 @@
             "tool-use",
             "vision",
             "open-weights"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "subquadratic/subq-savant-1.4",
+      "providers": [
+        {
+          "provider": "subquadratic",
+          "providerModelId": "subq-savant-1.4",
+          "contextWindowTokens": 4194304,
+          "maxOutputTokens": 4194304,
+          "tags": [
+            "file-input",
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "subquadratic/subq-snap-1.2",
+      "providers": [
+        {
+          "provider": "subquadratic",
+          "providerModelId": "subq-snap-1.2",
+          "contextWindowTokens": 393216,
+          "maxOutputTokens": 0,
+          "tags": [
+            "vision"
           ]
         }
       ]
@@ -10339,20 +10593,6 @@
       "slug": "thinkingmachines/inkling",
       "providers": [
         {
-          "provider": "modal",
-          "providerModelId": "vercelaigateway--ep-inkling-nvfp4-server.us-west.modal.direct",
-          "contextWindowTokens": 262144,
-          "maxOutputTokens": 262144,
-          "tags": [
-            "reasoning",
-            "tool-use",
-            "vision",
-            "file-input",
-            "structured-output",
-            "open-weights"
-          ]
-        },
-        {
           "provider": "thinkingmachines",
           "providerModelId": "thinkingmachines/Inkling:peft:262144:sampling-nvfp4",
           "contextWindowTokens": 256000,
@@ -10394,6 +10634,8 @@
             "implicit-caching",
             "reasoning",
             "tool-use",
+            "vision",
+            "structured-output",
             "open-weights"
           ]
         },
@@ -12315,19 +12557,6 @@
           ]
         },
         {
-          "provider": "inceptron",
-          "providerModelId": "zai-org/GLM-5.3",
-          "contextWindowTokens": 1048576,
-          "maxOutputTokens": 1048576,
-          "tags": [
-            "implicit-caching",
-            "reasoning",
-            "tool-use",
-            "structured-output",
-            "open-weights"
-          ]
-        },
-        {
           "provider": "inference-net",
           "providerModelId": "glm-5.3",
           "contextWindowTokens": 1000000,
@@ -12461,6 +12690,19 @@
           "providerModelId": "zai-org/GLM-5.3",
           "contextWindowTokens": 1048576,
           "maxOutputTokens": 1048576,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "open-weights"
+          ]
+        },
+        {
+          "provider": "scx-ai",
+          "providerModelId": "GLM-5.3",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 131072,
           "tags": [
             "implicit-caching",
             "reasoning",
@@ -12709,7 +12951,7 @@
         },
         {
           "provider": "modal",
-          "providerModelId": "vercelaigateway--ep-glm-5-3-flash-server.us-west.modal.direct",
+          "providerModelId": "vercelaigateway--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct",
           "contextWindowTokens": 1000000,
           "maxOutputTokens": 1000000,
           "tags": [
@@ -13004,6 +13246,71 @@
           "providerModelId": "zai-org/GLM-5.4",
           "contextWindowTokens": 1048576,
           "maxOutputTokens": 262144,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision"
+          ]
+        },
+        {
+          "provider": "bedrock",
+          "providerModelId": "global.zai.glm-5.4",
+          "contextWindowTokens": 1000000,
+          "maxOutputTokens": 128000,
+          "tags": [
+            "explicit-caching",
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use"
+          ]
+        },
+        {
+          "provider": "friendli",
+          "providerModelId": "zai-org/GLM-5.4",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision"
+          ]
+        },
+        {
+          "provider": "mistral",
+          "providerModelId": "zai-glm-5-4",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 128000,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision"
+          ]
+        },
+        {
+          "provider": "modal",
+          "providerModelId": "vercelaigateway--ep-glm-5-4-server.us-west.modal.direct",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision"
+          ]
+        },
+        {
+          "provider": "scx-ai",
+          "providerModelId": "GLM-5.4",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 131072,
           "tags": [
             "implicit-caching",
             "reasoning",

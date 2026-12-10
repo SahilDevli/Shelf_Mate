@@ -1,0 +1,97 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(360px, 90vw);
+  height: 300px;
+  padding: 24px;
+  border-radius: 10px;
+  background: #8d8e8f44;
+  color: #e5e7eb;
+  backdrop-filter: blur(10px);
+
+  display: flex;
+  justify-content: center;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  input,
+  select {
+    padding: 8px 10px;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    background: #12121391;
+    color: inherit;
+    font-size: 16px;
+  }
+}
+
+.passwordWrap {
+  position: relative;
+  display: flex;
+
+  input {
+    flex: 1;
+    padding-right: 38px;
+  }
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: #9ca3af;
+  cursor: pointer;
+
+  &:hover {
+    color: #e5e7eb;
+  }
+}
+
+.err {
+  margin: 0;
+  color: #f87171;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+
+  button {
+    padding: 6px 16px;
+    border: 1px solid #4b5563;
+    border-radius: 6px;
+    font-size: medium;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+}

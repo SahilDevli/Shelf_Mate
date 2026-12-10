@@ -1,4 +1,5 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import AdminLogin from './AdminLogin';
 import {
   STORE_AUTH,
   STORE_KEYS,
@@ -10,52 +11,19 @@ import {
   logout,
   subscribeAuth,
 } from '../../services/auth';
-import { useAdminSession } from '../../context/AdminSessionContext';
+import { useAdminSession, type AdminStore } from '../../context/AdminSessionContext';
 import s from './AuthBar.module.scss';
 
 let callbackStarted = false;
-
-type AdminStore = 'urbanthread' | 'glowlab';
-
-function parseAdminStore(input: string): AdminStore | null {
-  const value = input.trim().toLowerCase();
-  if (value === 'urbanthread' || value === 'glowlab') return value;
-  return null;
-}
-
-async function openAdminLogin(
-  defaultStore: AdminStore,
-  login: (store: AdminStore, password: string) => Promise<void>,
-) {
-  const storeInput = window.prompt(
-    'Enter admin store: urbanthread or glowlab',
-    defaultStore,
-  );
-  if (!storeInput) return;
-  const store = parseAdminStore(storeInput);
-  if (!store) {
-    window.alert('Please enter either urbanthread or glowlab.');
-    return;
-  }
-
-  const password = window.prompt('Enter admin password');
-  if (!password) {
-    window.alert('Admin password is required.');
-    return;
-  }
-
-  try {
-    await login(store, password);
-    window.alert('Admin mode enabled. You can now ask admin questions in chat.');
-  } catch (e) {
-    window.alert(e instanceof Error ? e.message : 'Admin login failed.');
-  }
-}
 
 export default function AuthBar() {
   const status = useSyncExternalStore(subscribeAuth, getAuthStatus);
   const customer = getCurrentCustomer();
   const admin = useAdminSession();
+  const [loginStore, setLoginStore] = useState<AdminStore | null>(null);
+  const loginModal = loginStore && (
+    <AdminLogin defaultStore={loginStore} onClose={() => setLoginStore(null)} />
+  );
 
   useEffect(() => {
     if (callbackStarted || !isAuthCallback()) return;
@@ -97,11 +65,12 @@ export default function AuthBar() {
         <button onClick={() => void logout()}>Log out</button>
         <button
           className={s.adminLink}
-          onClick={() => void openAdminLogin(customer.store, admin.login)}
+          onClick={() => setLoginStore(customer.store)}
           type="button"
         >
           Store admin
         </button>
+        {loginModal}
       </div>
     );
   }
@@ -114,11 +83,13 @@ export default function AuthBar() {
 
       <button
         className={s.adminLink}
-        onClick={() => void openAdminLogin('urbanthread', admin.login)}
+        onClick={() => setLoginStore('urbanthread')}
         type="button"
       >
         Store admin
       </button>
+
+      {loginModal}
 
       {STORE_KEYS.map((k) => (
         <button key={k} disabled={busy} onClick={() => void loginWithShopify(k)}>
