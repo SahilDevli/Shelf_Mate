@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import AdminLogin from './AdminLogin';
 import {
   STORE_AUTH,
@@ -16,7 +16,8 @@ import s from './AuthBar.module.scss';
 
 let callbackStarted = false;
 
-export default function AuthBar() {
+/** `shopperSlot` renders the remembered-shopper badge for customers and visitors (not in admin mode). */
+export default function AuthBar({ shopperSlot }: { shopperSlot?: ReactNode } = {}) {
   const status = useSyncExternalStore(subscribeAuth, getAuthStatus);
   const customer = getCurrentCustomer();
   const admin = useAdminSession();
@@ -62,6 +63,7 @@ export default function AuthBar() {
         <span>
           Welcome, {customer.firstName}
         </span>
+        {shopperSlot}
         <button onClick={() => void logout()}>Log out</button>
         <button
           className={s.adminLink}
@@ -78,6 +80,8 @@ export default function AuthBar() {
   const busy = status.state === 'logging_in';
   return (
     <div className={s.bar}>
+
+      {shopperSlot}
 
       <span>Log in to save items to your cart:</span>
 

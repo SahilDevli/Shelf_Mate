@@ -28,3 +28,6 @@ token.txt
 # local customer memory + eve runtime
 memory/customer/
 .eve
+
+# vercel dev runtime
+.vercel

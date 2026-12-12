@@ -11,8 +11,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^4.0.134",
     "@vercel/connect": "^2.9.5",
-    "ai": "^7.0.172",
+    "ai": "^7.1.5",
     "eve": "^1.4.0",
     "jose": "^6.2.18",
     "pg": "^8.23.1",

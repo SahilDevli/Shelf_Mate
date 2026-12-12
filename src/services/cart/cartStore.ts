@@ -199,9 +199,9 @@ async function applyOnce(change: AgentCartChange): Promise<StorefrontCart> {
 
 /**
  * Applies an APPROVED agent cart change to the store's Storefront cart and
- * updates React state only after Shopify confirms success.
+ * updates React state only after Shopify confirms success. Resolves true on success.
  */
-export function applyAgentCartChange(change: AgentCartChange): Promise<void> {
+export function applyAgentCartChange(change: AgentCartChange): Promise<boolean> {
   const label = STORE_LABELS[change.store];
   return enqueue(async () => {
     if (!isStorefrontConfigured(change.store)) {
@@ -209,7 +209,7 @@ export function applyAgentCartChange(change: AgentCartChange): Promise<void> {
         kind: 'error',
         text: `${label} cart sync is not configured (missing Storefront token).`,
       });
-      return;
+      return false;
     }
     setState({ busy: true });
     try {
@@ -223,6 +223,7 @@ export function applyAgentCartChange(change: AgentCartChange): Promise<void> {
       }
       commit(change.store, cart);
       notify({ kind: 'success', text: `${label} cart updated (${cart.totalQuantity} items).` });
+      return true;
     } catch (e) {
       console.error(`[Cart:${change.store}] Add to cart failed.`, {
         reason: e instanceof Error ? e.message : String(e),
@@ -234,6 +235,7 @@ export function applyAgentCartChange(change: AgentCartChange): Promise<void> {
         kind: 'error',
         text: `Couldn't update your ${label} cart. ${e instanceof Error ? e.message : ''}`.trim(),
       });
+      return false;
     } finally {
       setState({ busy: false });
     }

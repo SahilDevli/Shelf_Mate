@@ -1,0 +1,75 @@
+// Lives inside AuthBar's .bar, which styles plain buttons; these overrides keep it compact.
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(127, 214, 164, 0.35);
+  border-radius: 999px;
+  color: #c9f0da;
+  font-size: 13px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7fd6a4;
+}
+
+.cta {
+  margin-left: 0 !important;
+}
+
+.link {
+  margin-left: 0.25rem !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #9a9a9a !important;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+
+  input {
+    width: min(15rem, 60vw);
+    padding: 5px 10px;
+    border: 1px solid #4a4a4a;
+    border-radius: 6px;
+    background: #0f0f0f;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+
+    &:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 1px;
+    }
+  }
+
+  button {
+    margin-left: 0 !important;
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

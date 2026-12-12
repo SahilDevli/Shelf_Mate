@@ -44,8 +44,12 @@ export interface ProductVariantSummary {
   title: string;
   sku?: string;
   price?: Money;
+  /** Compare-at price when the variant is on sale. */
+  listPrice?: Money;
   available?: boolean;
   options: { name: string; label: string }[];
+  /** UI only; stripped from model output. */
+  image?: string;
 }
 
 export interface ProductSummary {
@@ -56,6 +60,8 @@ export interface ProductSummary {
   priceRange?: { min: Money; max: Money };
   variants: ProductVariantSummary[];
   tags?: string[];
+  /** UI only; stripped from model output. */
+  image?: string;
 }
 
 export interface CartLineSummary {

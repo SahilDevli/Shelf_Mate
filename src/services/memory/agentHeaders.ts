@@ -1,4 +1,16 @@
 import { getIdTokenForAgent } from '../auth/authSession';
+import { getShopper } from './shopperStore';
+
+/** Header for the chat's Add-to-cart button signal (base64url JSON, read by the server). */
+export function cartAddHeader(signal: {
+  id: string;
+  store: string;
+  variantId: string;
+  quantity: number;
+}): Record<string, string> {
+  const b64 = btoa(JSON.stringify(signal)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return { 'x-shelfmate-cart-add': b64 };
+}
 
 const KEY = 'shelfmate.visitorId';
 const ADMIN_ENABLED_KEY = 'shelfmate.admin.enabled';
@@ -19,11 +31,13 @@ export function getVisitorId(): string {
   }
 }
 
-/** Identity headers for the agent: Shopify id_token (if logged in) + visitor UUID. */
+/** Identity headers for the agent: Shopify id_token (if logged in), visitor UUID, remembered-shopper token. */
 export function agentHeaders(): Record<string, string> {
   const h: Record<string, string> = { 'x-shelfmate-visitor': getVisitorId() };
   const idToken = getIdTokenForAgent();
   if (idToken) h.authorization = `Bearer ${idToken}`;
+  const shopper = getShopper();
+  if (shopper) h['x-shelfmate-shopper'] = shopper.token;
 
   try {
     if (localStorage.getItem(ADMIN_ENABLED_KEY) === '1') {

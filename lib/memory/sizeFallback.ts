@@ -1,4 +1,4 @@
-import { CLOTHING_SIZES } from "./memoryTypes.ts";
+import { CLOTHING_SIZES } from "./types.ts";
 
 export interface SizeVariant {
   id: string;

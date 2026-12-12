@@ -1,6 +1,14 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { normalizeEmail } from "./email.ts";
-import type { CustomerIdentity, StoreKey } from "./memoryTypes.ts";
+import type { StoreKey } from "./types.ts";
+
+/** A verified Shopify Customer Account login. */
+export interface CustomerIdentity {
+  readonly kind: "shopify";
+  readonly subject: string;
+  readonly store: StoreKey | null;
+  readonly email?: string;
+}
 
 export const VISITOR_HEADER = "x-shelfmate-visitor";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

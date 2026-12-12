@@ -1,16 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useEveAgent, type EveMessage } from 'eve/react';
 import './App.css';
 import ChatBot, {
   type ChatMessage,
   type ChatStatus,
 } from './components/Chatbot/Chatbot';
-import MessageContent from './components/Chatbot/MessageContent';
+import MessageContent, { type AddToCart } from './components/Chatbot/MessageContent';
 import AuthBar from './components/Auth/AuthBar';
+import ShopperBadge from './components/Auth/ShopperBadge';
 import CartButton from './components/Cart/CartButton';
 import AdminDashboard from './components/Admin/AdminDashboard';
-import { useAgentCartSync } from './services/cart';
-import { agentHeaders } from './services/memory/agentHeaders';
+import { applyAgentCartChange, STORE_KEYS, useAgentCartSync, type StoreKey } from './services/cart';
+import { agentHeaders, cartAddHeader } from './services/memory/agentHeaders';
+import { useShopperSync } from './services/memory/useShopperSync';
 import {
   AdminSessionProvider,
   useAdminSession,
@@ -40,6 +42,39 @@ function AppContent() {
   const agent = useEveAgent({ headers: agentHeaders });
   const resuming = agent.status === 'resuming';
   useAgentCartSync(agent.messages);
+  useShopperSync(agent.messages);
+  const busy = agent.status === 'busy' || resuming;
+
+  /**
+   * Card "Add to cart": adds to the storefront cart right away (the click is the
+   * shopper's approval), then tells the assistant. The header lets the server
+   * save the add to the shopper's profile and suggest a next product.
+   */
+  const { send } = agent;
+  const addToCart = useCallback<AddToCart>(
+    async ({ store, product, variant }) => {
+      if (!STORE_KEYS.includes(store as StoreKey)) return false;
+      const ok = await applyAgentCartChange({
+        store: store as StoreKey,
+        mode: 'add',
+        items: [{ variantId: variant.id, quantity: 1 }],
+        removeVariantIds: [],
+      });
+      if (!ok) return false;
+      const option =
+        variant.title && variant.title !== 'Default Title' ? ` (${variant.title})` : '';
+      void send(`Added to cart: ${product.title}${option}`, {
+        headers: cartAddHeader({
+          id: crypto.randomUUID(),
+          store,
+          variantId: variant.id,
+          quantity: 1,
+        }),
+      });
+      return true;
+    },
+    [send],
+  );
 
   const messages = useMemo<ChatMessage[]>(
     () =>
@@ -59,12 +94,14 @@ function AppContent() {
                 message={m}
                 respond={agent.respond}
                 disabled={resuming}
+                onAddToCart={isAdmin ? undefined : addToCart}
+                addDisabled={busy}
               />
             ),
           },
         ];
       }),
-    [agent.messages, agent.respond, resuming],
+    [agent.messages, agent.respond, resuming, isAdmin, addToCart, busy],
   );
 
   const status: ChatStatus = agent.error
@@ -93,9 +130,18 @@ function AppContent() {
     );
   }
 
+  const shopperSlot = (
+    <ShopperBadge
+      disabled={busy}
+      onSubmitEmail={(email) =>
+        void send(`Please remember me. My registered email is ${email}`)
+      }
+    />
+  );
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <AuthBar />
+      <AuthBar shopperSlot={shopperSlot} />
       {!isAdmin && <CartButton />}
       <div style={{ flex: 1, minHeight: 0 }}>
     <ChatBot

@@ -18,6 +18,10 @@ interface Props {
   respond: Respond;
   /** Disable approval buttons (e.g. while resuming) */
   disabled?: boolean;
+  /** Product cards show an Add to cart button when set */
+  onAddToCart?: AddToCart;
+  /** Disable Add to cart buttons (e.g. while the assistant is replying) */
+  addDisabled?: boolean;
 }
 
 const STORE_NAMES: Record<string, string> = {
@@ -59,61 +63,168 @@ function priceLabel(p: ProductSummary): string | undefined {
     : `${min.formatted} – ${max.formatted}`;
 }
 
-function ProductCard({ product }: { product: ProductSummary }) {
-  const price = priceLabel(product);
-  const known = product.variants.filter((v) => v.available !== undefined);
-  const inStock = known.length === 0 ? undefined : known.some((v) => v.available);
-  const options = new Map<string, Set<string>>();
-  for (const v of product.variants) {
-    if (v.available === false) continue;
+type Variant = ProductSummary["variants"][number];
+type CardProduct = ProductSummary & { matchReasons?: string[]; alreadyAdded?: boolean };
+
+export interface AddToCartRequest {
+  store: string;
+  product: ProductSummary;
+  variant: Variant;
+}
+export type AddToCart = (req: AddToCartRequest) => Promise<boolean>;
+
+/** Option names that have more than one value (single-value options need no picker). */
+function optionChoices(variants: Variant[]) {
+  const map = new Map<string, string[]>();
+  for (const v of variants)
     for (const o of v.options) {
-      if (!options.has(o.name)) options.set(o.name, new Set());
-      options.get(o.name)!.add(o.label);
+      const list = map.get(o.name) ?? [];
+      if (!list.includes(o.label)) list.push(o.label);
+      map.set(o.name, list);
     }
-  }
+  return [...map].filter(([, labels]) => labels.length > 1);
+}
+
+const optionOf = (v: Variant, name: string) => v.options.find((o) => o.name === name)?.label;
+
+function ProductCard({
+  product,
+  store,
+  onAddToCart,
+  disabled,
+}: {
+  product: CardProduct;
+  store?: string;
+  onAddToCart?: AddToCart;
+  disabled?: boolean;
+}) {
+  const firstAvailable = product.variants.find((v) => v.available !== false) ?? product.variants[0];
+  const [variantId, setVariantId] = useState(firstAvailable?.id);
+  const [state, setState] = useState<"idle" | "adding" | "added" | "failed">("idle");
+  const variant = product.variants.find((v) => v.id === variantId) ?? firstAvailable;
+  const choices = optionChoices(product.variants);
+
+  /** Picks the best variant with this option value, keeping the other selections when possible. */
+  const choose = (name: string, label: string) => {
+    const candidates = product.variants.filter((v) => optionOf(v, name) === label);
+    const score = (v: Variant) =>
+      (v.available !== false ? 100 : 0) +
+      (variant ? v.options.filter((o) => o.name !== name && optionOf(variant, o.name) === o.label).length : 0);
+    const best = [...candidates].sort((a, b) => score(b) - score(a))[0];
+    if (best) {
+      setVariantId(best.id);
+      setState("idle");
+    }
+  };
+
+  const price = variant?.price?.formatted ?? priceLabel(product);
+  const listPrice = variant?.listPrice;
+  const discount =
+    listPrice && variant?.price
+      ? Math.round((1 - variant.price.amount / listPrice.amount) * 100)
+      : 0;
+  const soldOut = variant?.available === false;
+  const image = variant?.image ?? product.image;
+  const reasons = product.matchReasons ?? [];
+
+  const add = async () => {
+    if (!onAddToCart || !variant || !store || soldOut) return;
+    setState("adding");
+    const ok = await onAddToCart({ store, product, variant }).catch(() => false);
+    setState(ok ? "added" : "failed");
+  };
 
   return (
     <li className={styles.product}>
-      <div className={styles.productTop}>
-        <h4 className={styles.productTitle}>{product.title}</h4>
-        {price && <span className={styles.price}>{price}</span>}
-      </div>
-
-      {product.description && (
-        <p className={styles.productDesc}>{product.description}</p>
-      )}
-
-      {options.size > 0 && (
-        <dl className={styles.options}>
-          {[...options].slice(0, 3).map(([name, labels]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>
-                {[...labels].slice(0, 6).map((l) => (
-                  <span key={l} className={styles.chip}>
-                    {l}
-                  </span>
-                ))}
-                {labels.size > 6 && (
-                  <span className={styles.chipMore}>+{labels.size - 6}</span>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      <div className={styles.productFoot}>
-        {inStock !== undefined && (
-          <span className={inStock ? styles.stockIn : styles.stockOut}>
-            {inStock ? "In stock" : "Out of stock"}
+      <div className={styles.media}>
+        {image ? (
+          <img src={image} alt={product.title} loading="lazy" decoding="async" />
+        ) : (
+          <span className={styles.mediaFallback} aria-hidden="true">
+            {product.title.slice(0, 1)}
           </span>
         )}
-        {product.url && (
-          <a href={product.url} target="_blank" rel="noopener noreferrer">
-            View product
-          </a>
+        <div className={styles.badges}>
+          {discount >= 5 && <span className={styles.badgeSale}>-{discount}%</span>}
+          {reasons.length > 0 && <span className={styles.badgeFit}>For you</span>}
+          {product.alreadyAdded && <span className={styles.badgeMuted}>In your cart</span>}
+        </div>
+      </div>
+
+      <div className={styles.productBody}>
+        <h4 className={styles.productTitle}>{product.title}</h4>
+
+        <div className={styles.priceRow}>
+          {price && <span className={styles.price}>{price}</span>}
+          {listPrice && <s className={styles.listPrice}>{listPrice.formatted}</s>}
+        </div>
+
+        {reasons.length > 0 && (
+          <ul className={styles.reasons}>
+            {reasons.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
         )}
+
+        {choices.slice(0, 2).map(([name, labels]) => (
+          <div key={name} className={styles.optionRow} role="group" aria-label={name}>
+            <span className={styles.optionName}>{name}</span>
+            <div className={styles.optionChips}>
+              {labels.slice(0, 8).map((label) => {
+                const selected = variant ? optionOf(variant, name) === label : false;
+                const available = product.variants.some(
+                  (v) => optionOf(v, name) === label && v.available !== false,
+                );
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    className={styles.optionChip}
+                    aria-pressed={selected}
+                    data-unavailable={!available || undefined}
+                    onClick={() => choose(name, label)}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+
+        <div className={styles.productActions}>
+          {onAddToCart && store && (
+            <button
+              type="button"
+              className={styles.addBtn}
+              data-state={state}
+              disabled={disabled || soldOut || state === "adding"}
+              onClick={() => void add()}
+            >
+              {soldOut
+                ? "Sold out"
+                : state === "adding"
+                  ? "Adding…"
+                  : state === "added"
+                    ? "✓ Added"
+                    : state === "failed"
+                      ? "Try again"
+                      : "Add to cart"}
+            </button>
+          )}
+          {product.url && (
+            <a
+              className={styles.viewLink}
+              href={product.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${product.title} in the store`}
+            >
+              View
+            </a>
+          )}
+        </div>
       </div>
     </li>
   );
@@ -122,9 +233,13 @@ function ProductCard({ product }: { product: ProductSummary }) {
 function ProductList({
   store,
   products,
+  onAddToCart,
+  disabled,
 }: {
   store?: string;
-  products: ProductSummary[];
+  products: CardProduct[];
+  onAddToCart?: AddToCart;
+  disabled?: boolean;
 }) {
   if (products.length === 0) return null;
   return (
@@ -137,9 +252,15 @@ function ProductList({
           </span>
         </header>
       )}
-      <ul className={styles.productGrid}>
+      <ul className={styles.productGrid} data-single={products.length === 1 || undefined}>
         {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
+          <ProductCard
+            key={p.id}
+            product={p}
+            store={store}
+            onAddToCart={onAddToCart}
+            disabled={disabled}
+          />
         ))}
       </ul>
     </section>
@@ -298,16 +419,25 @@ const ACTIVITY: Record<string, string> = {
   updateCart: "Updating your cart",
   cancelCart: "Cancelling your cart",
   placeOrder: "Opening your cart for checkout",
+  rememberMe: "Checking your email",
+  noteShopperNeeds: "Noting your preferences",
+  updateShopperProfile: "Updating your profile",
+  forgetMe: "Forgetting your saved data",
+  checkPreferredSize: "Checking your size",
 };
 
 function ToolResult({
   part,
   respond,
   disabled,
+  onAddToCart,
+  addDisabled,
 }: {
   part: EveToolPart;
   respond: Respond;
   disabled?: boolean;
+  onAddToCart?: AddToCart;
+  addDisabled?: boolean;
 }) {
   if (part.kind === "control") return null;
 
@@ -348,12 +478,19 @@ function ToolResult({
       return (
         <ProductList
           store={store}
-          products={Array.isArray(out.products) ? (out.products as ProductSummary[]) : []}
+          products={Array.isArray(out.products) ? (out.products as CardProduct[]) : []}
+          onAddToCart={onAddToCart}
+          disabled={addDisabled}
         />
       );
     case "getProductDetails":
       return isRecord(out.product) ? (
-        <ProductList store={store} products={[out.product as unknown as ProductSummary]} />
+        <ProductList
+          store={store}
+          products={[out.product as unknown as CardProduct]}
+          onAddToCart={onAddToCart}
+          disabled={addDisabled}
+        />
       ) : null;
     case "createCart":
     case "getCart":
@@ -386,6 +523,14 @@ function ToolResult({
           <p className={styles.decision}>Cart cancelled.</p>
         </>
       );
+    case "rememberMe":
+      return out.ok === true ? (
+        <p className={styles.memoryNote}>✓ I'll remember your preferences for next time.</p>
+      ) : null;
+    case "forgetMe":
+      return out.ok === true ? (
+        <p className={styles.memoryNote}>Your saved data has been deleted.</p>
+      ) : null;
     case "placeOrder":
       return (
         <>
@@ -402,7 +547,13 @@ function ToolResult({
 
 /* --------------------------------- message -------------------------------- */
 
-export default function MessageContent({ message, respond, disabled }: Props): ReactNode {
+export default function MessageContent({
+  message,
+  respond,
+  disabled,
+  onAddToCart,
+  addDisabled,
+}: Props): ReactNode {
   const blocks: ReactNode[] = [];
   message.parts.forEach((part, i) => {
     if (part.type === "text") {
@@ -410,7 +561,14 @@ export default function MessageContent({ message, respond, disabled }: Props): R
     } else if (part.type === "tool") {
       if (part.hidden) return;
       blocks.push(
-        <ToolResult key={part.callId} part={part} respond={respond} disabled={disabled} />,
+        <ToolResult
+          key={part.callId}
+          part={part}
+          respond={respond}
+          disabled={disabled}
+          onAddToCart={onAddToCart}
+          addDisabled={addDisabled}
+        />,
       );
     }
   });

@@ -1,4 +1,4 @@
-import "dotenv/config";
+// Run with: node --env-file=.env scripts/getAuth.js
 
 import fs from "fs";
 import path from "path";

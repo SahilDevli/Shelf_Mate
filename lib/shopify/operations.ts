@@ -16,16 +16,37 @@ import type {
 
 const moneySchema = z.object({ amount: z.number(), currency: z.string() }).passthrough();
 
+const mediaSchema = z
+  .array(z.object({ type: z.string().optional(), url: z.string().optional() }).passthrough())
+  .optional()
+  .catch(undefined);
+
 const variantSchema = z
   .object({
     id: z.string(),
     title: z.string().optional(),
     sku: z.string().optional(),
     price: moneySchema.optional(),
+    list_price: moneySchema.optional().catch(undefined),
     availability: z.object({ available: z.boolean().optional() }).passthrough().optional(),
     options: z.array(z.object({ name: z.string(), label: z.string() }).passthrough()).optional(),
+    media: mediaSchema,
   })
   .passthrough();
+
+/** First https image URL from Shopify media (CDN only, so the UI never loads arbitrary hosts). */
+function firstImage(media: z.infer<typeof mediaSchema>): string | undefined {
+  const url = media?.find((m) => (m.type ?? "image") === "image" && typeof m.url === "string")?.url;
+  if (!url) return undefined;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && (u.hostname === "cdn.shopify.com" || u.hostname.endsWith(".myshopify.com"))
+      ? u.toString()
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 const productSchema = z
   .object({
@@ -36,6 +57,7 @@ const productSchema = z
     price_range: z.object({ min: moneySchema, max: moneySchema }).passthrough().optional(),
     variants: z.array(variantSchema).default([]),
     tags: z.array(z.string()).optional(),
+    media: mediaSchema,
   })
   .passthrough();
 
@@ -113,11 +135,29 @@ export function summarizeProduct(raw: unknown): ProductSummary {
         title: v.title ?? "",
         sku: v.sku,
         price: v.price ? money(v.price) : undefined,
+        listPrice:
+          v.list_price && v.price && v.list_price.amount > v.price.amount ? money(v.list_price) : undefined,
         available: v.availability?.available,
         options: (v.options ?? []).map((o) => ({ name: o.name, label: o.label })),
+        image: firstImage(v.media),
       }),
     ),
     tags: p.tags,
+    image: firstImage(p.media) ?? p.variants.map((v) => firstImage(v.media)).find(Boolean),
+  };
+}
+
+/** What the model sees for products: no image URLs (the UI renders them). */
+export function productsForModel<T extends { products?: ProductSummary[]; product?: ProductSummary }>(out: T): T {
+  const strip = (p: ProductSummary): ProductSummary => ({
+    ...p,
+    image: undefined,
+    variants: p.variants.map((v) => ({ ...v, image: undefined })),
+  });
+  return {
+    ...out,
+    ...(out.products ? { products: out.products.map(strip) } : {}),
+    ...(out.product ? { product: strip(out.product) } : {}),
   };
 }
 

@@ -1,6 +1,6 @@
 import { defineTool } from "eve/tools";
 import { lookupProductsInput } from "../../lib/shopify/schemas.ts";
-import { lookupProducts } from "../../lib/shopify/operations.ts";
+import { lookupProducts, productsForModel } from "../../lib/shopify/operations.ts";
 import { getDefaultUcpClient } from "../../lib/shopify/ucp-client.ts";
 
 export default defineTool({
@@ -12,4 +12,5 @@ export default defineTool({
   async execute(input, ctx) {
     return lookupProducts(getDefaultUcpClient(), input, ctx.abortSignal);
   },
+  toModelOutput: (output) => ({ type: "json", value: productsForModel(output) }),
 });

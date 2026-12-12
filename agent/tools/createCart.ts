@@ -3,7 +3,8 @@ import { createCartInput } from "../../lib/shopify/schemas.ts";
 import { createCart } from "../../lib/shopify/operations.ts";
 import { createCartApproval } from "../../lib/shopify/tool-policies.ts";
 import { getDefaultUcpClient } from "../../lib/shopify/ucp-client.ts";
-import { recordCartAdds } from "../../lib/memory/cartHistory.ts";
+import { rememberCartAdds } from "../../lib/memory/cartMemory.ts";
+import { currentShopper } from "../../lib/memory/shopperIdentity.ts";
 
 export default defineTool({
   description:
@@ -14,13 +15,10 @@ export default defineTool({
   label: { start: ({ store }) => `Create ${store} cart` },
   async execute(input, ctx) {
     const result = await createCart(getDefaultUcpClient(), input, ctx.abortSignal);
-    await recordCartAdds(
-      ctx.session.auth.current,
-      result.store,
-      result.cart,
-      input.lineItems.map((i) => i.variantId),
-      new Map(input.lineItems.map((i) => [i.variantId, i.quantity])),
-    );
-    return result;
+    const shopper = currentShopper(ctx.session.auth.current);
+    const remembered = shopper
+      ? await rememberCartAdds(shopper.email, result.store, input.lineItems, `${ctx.session.id}:${ctx.callId}`)
+      : 0;
+    return { ...result, savedToProfile: remembered > 0 };
   },
 });
