@@ -26,6 +26,5 @@ token.txt
 *.sw?
 
 # local customer memory + eve runtime
-memory/customers.json
-memory/*.corrupt-*
+memory/customer/
 .eve

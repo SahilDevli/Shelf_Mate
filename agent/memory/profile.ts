@@ -62,6 +62,41 @@ const provider = defineMemoryProvider({
             return { store, removed: changed, remaining: record ? summarizeProfile(record) : {} };
           }),
       }),
+      setBudget: defineTool({
+        description:
+          "Save the shopper's EXPLICITLY stated usual spending range in INR rupees (e.g. 'I usually buy under ₹1,000' => max 1000). " +
+          "Do not infer from a single purchase. Replaces any earlier budget.",
+        inputSchema: z.object({
+          store: storeInput,
+          min: z.number().min(0).optional().describe("Rupees, not paise"),
+          max: z.number().min(0).optional().describe("Rupees, not paise"),
+        }),
+        execute: (i) =>
+          guard(async (id) => {
+            const store = resolveMemoryStore(id, i.store);
+            const r = await memoryManager.setBudget(id, store, i.min, i.max);
+            return { store, saved: summarizeProfile(r) };
+          }),
+      }),
+      clearBudget: defineTool({
+        description: "Forget the remembered spending range when the shopper asks.",
+        inputSchema: z.object({ store: storeInput }),
+        execute: (i) =>
+          guard(async (id) => {
+            const store = resolveMemoryStore(id, i.store);
+            const { changed, record } = await memoryManager.clearBudget(id, store);
+            return { store, removed: changed, remaining: record ? summarizeProfile(record) : {} };
+          }),
+      }),
+      clearAll: defineTool({
+        description: "Delete EVERYTHING remembered about this shopper for a store. Only when the shopper asks to clear/reset their data.",
+        inputSchema: z.object({ store: storeInput }),
+        execute: (i) =>
+          guard(async (id) => {
+            const store = resolveMemoryStore(id, i.store);
+            return { store, cleared: await memoryManager.forgetAll(id, store) };
+          }),
+      }),
       show: defineTool({
         description: "Show everything remembered about this shopper for a store, when they ask.",
         inputSchema: z.object({ store: storeInput }),

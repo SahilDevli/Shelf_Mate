@@ -33,7 +33,7 @@ export const shopifyCustomerAuth: AuthFn<Request> = async (request) => {
     principalType: "user",
     principalId: id.subject,
     subject: id.subject,
-    attributes: { store: id.store! },
+    attributes: { store: id.store!, email: id.email ?? null },
   } as never;
 };
 

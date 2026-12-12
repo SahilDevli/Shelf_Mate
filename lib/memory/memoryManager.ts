@@ -1,15 +1,19 @@
 import { randomUUID } from "node:crypto";
-import { addUnique, normalizeValue } from "./memoryExtractor.ts";
+import { addUnique, normalizeBudget, normalizeValue } from "./memoryExtractor.ts";
 import { getDefaultMemoryStore, type MemoryStore } from "./memoryStore.ts";
 import {
   emptyRecord,
   LIST_FIELDS,
+  MAX_PREVIOUS_ORDERS,
   type CustomerIdentity,
   type CustomerRecord,
   type ListField,
   type PreferenceField,
+  type PreviousOrder,
   type StoreKey,
 } from "./memoryTypes.ts";
+
+type OrderItem = PreviousOrder["items"][number];
 
 export class MemoryError extends Error {}
 
@@ -71,6 +75,44 @@ export class MemoryManager {
       return r;
     });
     return rec!;
+  }
+
+  /** Appends one cart-add event to the shopper's history (newest kept, capped). */
+  async recordOrder(identity: CustomerIdentity, store: StoreKey, items: OrderItem[]) {
+    if (items.length === 0) return null;
+    const now = new Date().toISOString();
+    return this.store.update(store, identity.kind, identity.subject, (cur) => {
+      const r = cur ?? emptyRecord(randomUUID(), store, identity, now);
+      r.previousOrders = [...r.previousOrders, { at: now, items }].slice(-MAX_PREVIOUS_ORDERS);
+      r.updatedAt = now;
+      return r;
+    });
+  }
+
+  /** Sets (replaces) the preferred spending range in INR. */
+  async setBudget(identity: CustomerIdentity, store: StoreKey, min?: number, max?: number) {
+    const n = normalizeBudget(min, max);
+    if (!n.ok) throw new MemoryError(`Not saved: ${n.reason}.`);
+    const now = new Date().toISOString();
+    const rec = await this.store.update(store, identity.kind, identity.subject, (cur) => {
+      const r = cur ?? emptyRecord(randomUUID(), store, identity, now);
+      r.shoppingPreferences.priceRange = n.value;
+      r.updatedAt = now;
+      return r;
+    });
+    return rec!;
+  }
+
+  async clearBudget(identity: CustomerIdentity, store: StoreKey) {
+    let changed = false;
+    const rec = await this.store.update(store, identity.kind, identity.subject, (cur) => {
+      if (!cur) return null;
+      changed = cur.shoppingPreferences.priceRange !== null;
+      cur.shoppingPreferences.priceRange = null;
+      if (changed) cur.updatedAt = new Date().toISOString();
+      return cur;
+    });
+    return { changed, record: rec };
   }
 
   /** Removes a scalar value, one list item, or (no value) a whole list. */

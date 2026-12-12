@@ -1,4 +1,11 @@
-import { SKIN_TYPES, type PreferenceField } from "./memoryTypes.ts";
+import { CLOTHING_SIZES, priceRangeSchema, SKIN_TYPES, type PreferenceField, type PriceRange } from "./memoryTypes.ts";
+
+export function normalizeBudget(min?: number, max?: number): { ok: true; value: PriceRange } | { ok: false; reason: string } {
+  const parsed = priceRangeSchema.safeParse({ min, max, currency: "INR" });
+  return parsed.success
+    ? { ok: true, value: parsed.data }
+    : { ok: false, reason: "budget needs a min and/or max in INR (0 to 10,000,000), with min <= max" };
+}
 
 const UNCERTAIN = /\b(maybe|perhaps|probably|i think|i guess|not sure|might be|unsure|possibly|unknown|n\/a)\b/i;
 const SECRET =
@@ -19,7 +26,12 @@ export function normalizeValue(field: PreferenceField, raw: string): NormalizeRe
       return { ok: false, reason: `skinType must be one of: ${SKIN_TYPES.join(", ")}` };
     return { ok: true, value: v };
   }
-  if (field === "clothingSize") return { ok: true, value: value.toUpperCase() };
+  if (field === "clothingSize") {
+    const size = value.toUpperCase();
+    if (!(CLOTHING_SIZES as readonly string[]).includes(size))
+      return { ok: false, reason: `clothingSize must be one of: ${CLOTHING_SIZES.join(", ")}` };
+    return { ok: true, value: size };
+  }
   return { ok: true, value: value.toLowerCase() };
 }
 

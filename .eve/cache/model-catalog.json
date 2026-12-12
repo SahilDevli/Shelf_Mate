@@ -1,7 +1,39 @@
 {
-  "fetchedAt": "2026-12-08T09:36:22.567Z",
+  "fetchedAt": "2026-12-11T09:58:17.488Z",
   "kind": "eve-model-catalog-cache",
   "models": [
+    {
+      "slug": "alibaba/happywan",
+      "providers": [
+        {
+          "provider": "alibaba",
+          "providerModelId": "happywan",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0,
+          "tags": [
+            "vision",
+            "video-input",
+            "audio-input"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "alibaba/happywan-prime",
+      "providers": [
+        {
+          "provider": "alibaba",
+          "providerModelId": "happywan-prime",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0,
+          "tags": [
+            "vision",
+            "video-input",
+            "audio-input"
+          ]
+        }
+      ]
+    },
     {
       "slug": "alibaba/qwen-3-14b",
       "providers": [
@@ -783,6 +815,7 @@
           "tags": [
             "implicit-caching",
             "reasoning",
+            "structured-output",
             "tool-use",
             "open-weights"
           ]
@@ -2071,6 +2104,23 @@
           "maxOutputTokens": 0,
           "tags": [
             "image-generation"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bfl/flux-3.1-video",
+      "providers": [
+        {
+          "provider": "bfl",
+          "providerModelId": "flux-3.1-video",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0,
+          "tags": [
+            "video-generation",
+            "vision",
+            "video-input",
+            "audio-input"
           ]
         }
       ]
@@ -3632,6 +3682,20 @@
           ]
         },
         {
+          "provider": "vertex",
+          "providerModelId": "deepseek-ai/deepseek-v4.1-flash-1017-maas",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
+          "tags": [
+            "implicit-caching",
+            "reasoning",
+            "structured-output",
+            "tool-use",
+            "vision",
+            "open-weights"
+          ]
+        },
+        {
           "provider": "wafer",
           "providerModelId": "DeepSeek-V4.1-Flash-1017",
           "contextWindowTokens": 1000000,
@@ -4805,6 +4869,35 @@
       ]
     },
     {
+      "slug": "google/gemini-nano-banana-3",
+      "providers": [
+        {
+          "provider": "google",
+          "providerModelId": "gemini-nano-banana-3",
+          "contextWindowTokens": 131072,
+          "maxOutputTokens": 65536,
+          "tags": [
+            "image-generation",
+            "reasoning",
+            "vision",
+            "web-search"
+          ]
+        },
+        {
+          "provider": "vertex",
+          "providerModelId": "gemini-nano-banana-3",
+          "contextWindowTokens": 131072,
+          "maxOutputTokens": 65536,
+          "tags": [
+            "image-generation",
+            "reasoning",
+            "vision",
+            "web-search"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "google/gemini-omni-1.2-flash",
       "providers": [
         {
@@ -4850,6 +4943,31 @@
             "video-generation",
             "video-input",
             "structured-output"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "google/gemini-transcribe-1",
+      "providers": [
+        {
+          "provider": "google",
+          "providerModelId": "gemini-transcribe-1",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0
+        }
+      ]
+    },
+    {
+      "slug": "google/gemini-transcribe-live-1",
+      "providers": [
+        {
+          "provider": "google",
+          "providerModelId": "gemini-transcribe-live-1",
+          "contextWindowTokens": 0,
+          "maxOutputTokens": 0,
+          "tags": [
+            "websocket-transcription"
           ]
         }
       ]
@@ -5500,6 +5618,26 @@
         {
           "provider": "meta",
           "providerModelId": "muse-ember-1.0",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 1048576,
+          "tags": [
+            "reasoning",
+            "tool-use",
+            "implicit-caching",
+            "file-input",
+            "vision",
+            "structured-output",
+            "web-search"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "meta/muse-ember-1.1",
+      "providers": [
+        {
+          "provider": "meta",
+          "providerModelId": "muse-ember-1.1",
           "contextWindowTokens": 1048576,
           "maxOutputTokens": 1048576,
           "tags": [
@@ -9354,18 +9492,6 @@
             "structured-output",
             "open-weights"
           ]
-        },
-        {
-          "provider": "togetherai",
-          "providerModelId": "openai/gpt-oss-120b",
-          "contextWindowTokens": 128000,
-          "maxOutputTokens": 128000,
-          "tags": [
-            "reasoning",
-            "tool-use",
-            "structured-output",
-            "open-weights"
-          ]
         }
       ]
     },
@@ -10327,24 +10453,6 @@
       ]
     },
     {
-      "slug": "stealth/tinsel-alpha",
-      "providers": [
-        {
-          "provider": "stealth",
-          "providerModelId": "stealth/tinsel-alpha",
-          "contextWindowTokens": 1048576,
-          "maxOutputTokens": 1048576,
-          "tags": [
-            "file-input",
-            "reasoning",
-            "structured-output",
-            "tool-use",
-            "vision"
-          ]
-        }
-      ]
-    },
-    {
       "slug": "stepfun/step-3.7-flash",
       "providers": [
         {
@@ -10595,20 +10703,6 @@
         {
           "provider": "thinkingmachines",
           "providerModelId": "thinkingmachines/Inkling:peft:262144:sampling-nvfp4",
-          "contextWindowTokens": 256000,
-          "maxOutputTokens": 256000,
-          "tags": [
-            "reasoning",
-            "tool-use",
-            "vision",
-            "file-input",
-            "structured-output",
-            "open-weights"
-          ]
-        },
-        {
-          "provider": "togetherai",
-          "providerModelId": "thinkingmachines/inkling",
           "contextWindowTokens": 256000,
           "maxOutputTokens": 256000,
           "tags": [

@@ -1,4 +1,5 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
+import { normalizeEmail } from "./email.ts";
 import type { CustomerIdentity, StoreKey } from "./memoryTypes.ts";
 
 export const VISITOR_HEADER = "x-shelfmate-visitor";
@@ -42,7 +43,7 @@ export async function verifyShopifyIdToken(token: string): Promise<CustomerIdent
         algorithms: ["RS256"],
       });
       if (typeof payload.sub === "string" && payload.sub) {
-        return { kind: "shopify", subject: payload.sub, store };
+        return { kind: "shopify", subject: payload.sub, store, email: normalizeEmail(payload.email) ?? undefined };
       }
     } catch {
       /* try next store */

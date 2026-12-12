@@ -1,4 +1,5 @@
 import type { CustomerRecord, StoreKey } from "./memoryTypes.ts";
+import { typicalSpendINR } from "./personalize.ts";
 
 /** Only non-empty facts relevant to the store's domain are surfaced. */
 export function summarizeProfile(r: CustomerRecord): Record<string, unknown> {
@@ -13,9 +14,18 @@ export function summarizeProfile(r: CustomerRecord): Record<string, unknown> {
     put("preferredIngredients", r.preferences.preferredIngredients);
     put("avoidedIngredients", r.preferences.avoidedIngredients);
   }
-  put("clothingSize", r.shoppingPreferences.clothingSize);
+  if (r.store === "urbanthread") put("clothingSize", r.shoppingPreferences.clothingSize);
   put("preferredColors", r.shoppingPreferences.preferredColors);
   put("preferredBrands", r.shoppingPreferences.preferredBrands);
+  put("preferredPriceRangeINR", r.shoppingPreferences.priceRange);
+  put(
+    "previousOrders",
+    r.previousOrders.slice(-5).map((o) => ({
+      at: o.at.slice(0, 10),
+      items: o.items.map((i) => `${i.quantity} x ${i.title}${i.unitPriceINR !== undefined ? ` (₹${i.unitPriceINR})` : ""}`),
+    })),
+  );
+  put("typicalSpendINR", typicalSpendINR(r));
   return out;
 }
 
