@@ -149,9 +149,9 @@ function AppContent() {
       subtitle="UrbanThread · GlowLab"
       greeting="Hi, I'm ShelfMate. What are you shopping for today?"
       suggestions={[
-        'I want a formal shirt for office',
-        'Which sunscreen is good for dry skin?',
-        'Show me my cart',
+        // 'I want a formal shirt for office',
+        // 'Which sunscreen is good for dry skin?',
+        // 'Show me my cart',
       ]}
       messages={messages}
       status={status}

@@ -81,17 +81,18 @@ export default function AuthBar({ shopperSlot }: { shopperSlot?: ReactNode } = {
   return (
     <div className={s.bar}>
 
-      {shopperSlot}
 
-      <span>Log in to save items to your cart:</span>
+      {/* <span>Log in to save items to your cart:</span> */}
 
       <button
         className={s.adminLink}
         onClick={() => setLoginStore('urbanthread')}
         type="button"
-      >
+        >
         Store admin
       </button>
+      <br />
+      {shopperSlot}
 
       {loginModal}
 
